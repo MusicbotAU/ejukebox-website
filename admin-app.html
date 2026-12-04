@@ -3,7 +3,7 @@ layout: default
 permalink: /admin-app/
 title: "eJukebox Admin App: Run the Room From Your Phone"
 description: The free eJukebox Admin app puts your venue's music, requests, announcements, screens and team in your pocket. Run the night without leaving the floor.
-last_reviewed: 2026-11-03
+last_reviewed: 2026-12-04
 faqs:
   - q: >-
       Who is eJukebox Admin for?
@@ -41,7 +41,7 @@ schema_main: app-admin
     border:1.5px solid var(--ejm-line-2); padding:54px 38px 46px; margin:8px 0 34px; }
   .ap-hero::after { content:""; position:absolute; inset:auto -10% -55% -10%; height:60%;
     background: radial-gradient(60% 100% at 50% 0%, rgba(34,211,238,.16), transparent 70%); pointer-events:none; }
-  .ap-hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; position:relative; z-index:1; }
+  .ap-hero-grid { display:grid; grid-template-columns:1.18fr 1fr; gap:40px; align-items:center; position:relative; z-index:1; }
   .ap-eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:.78rem; font-weight:800;
     letter-spacing:.14em; text-transform:uppercase; color:var(--ejm-cyan);
     background:rgba(34,211,238,.10); border:1px solid rgba(34,211,238,.28);
@@ -64,6 +64,52 @@ schema_main: app-admin
   /* On phones the theme gives every image a 15px top and bottom margin, which would
      show as a white frame round the App Store badge. */
   #main-content .ap-badges img { margin:0 !important; }
+
+  /* ---- first sign-in video, the first thing on the page ---- */
+  .ap-vid { margin:0; border-radius:18px; overflow:hidden; background:#000;
+    border:1.5px solid var(--ejm-line-2); box-shadow:0 24px 60px rgba(0,0,0,.4); }
+  .ap-vid-go { position:relative; display:block; width:100%; aspect-ratio:16/9; margin:0; padding:0; border:0; border-radius:0;
+    cursor:pointer; color:#fff; font:inherit; box-shadow:none; -webkit-appearance:none; appearance:none;
+    background:#0d2a36 url(/assets/images/videos/admin-sign-in-video-ejukebox.webp) center / cover no-repeat; }
+  .ap-vid-go::after { content:""; position:absolute; inset:0; background:rgba(6,10,22,0); transition:background .2s ease; }
+  .ap-vid-go:hover::after { background:rgba(6,10,22,.14); }
+  .ap-vid-go:focus-visible { outline:3px solid var(--ejm-cyan); outline-offset:-3px; }
+  /* The poster's title sits centre left, so the button sits under it rather than over it. */
+  .ap-vid-btn { position:absolute; z-index:1; left:5.6%; bottom:9%; width:clamp(50px,12%,84px); aspect-ratio:1/1;
+    display:grid; place-items:center; border-radius:50%; color:#fff; font-size:clamp(1.15rem,2.4vw,1.85rem);
+    background:linear-gradient(135deg, var(--ejm-cyan), var(--ejm-ind));
+    box-shadow:0 0 0 7px rgba(34,211,238,.22), 0 14px 30px rgba(0,0,0,.5); transition:transform .2s ease, box-shadow .2s ease; }
+  .ap-vid-btn i { margin-left:.14em; }
+  .ap-vid-go:hover .ap-vid-btn, .ap-vid-go:focus-visible .ap-vid-btn { transform:scale(1.07);
+    box-shadow:0 0 0 11px rgba(34,211,238,.28), 0 16px 34px rgba(0,0,0,.55); }
+  @media (prefers-reduced-motion:no-preference) {
+    .ap-vid-btn::before { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(34,211,238,.6);
+      animation:ap-pulse 2.4s ease-out infinite; }
+    @keyframes ap-pulse { from { transform:scale(1); opacity:.9; } to { transform:scale(1.6); opacity:0; } }
+  }
+  .ap-vid video { display:block; width:100%; aspect-ratio:16/9; background:#000; }
+  .ap-vid figcaption { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 16px;
+    font-size:.9rem; font-weight:600; line-height:1.4; color:var(--ejm-ink); background:var(--ejm-card); }
+  .ap-vid-len { flex:none; font-size:.8rem; font-weight:700; color:var(--ejm-mut); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .ap-vid-len i { margin-right:6px; color:var(--ejm-cyan); }
+  .ap-hero-media .ap-badges { margin:18px 0 0; }
+  .ap-signin { list-style:none; margin:18px 0 0; padding:0; display:grid; gap:9px; }
+  .ap-signin li { display:grid; grid-template-columns:18px 1fr; gap:10px; align-items:start; margin:0;
+    color:var(--ejm-soft); font-size:.95rem; line-height:1.5; }
+  .ap-signin li i { margin-top:4px; color:var(--ejm-cyan); font-size:.85rem; }
+  .ap-signin li.ap-miss i { color:var(--ejm-amber); }
+  /* the theme turns bold text in any list indigo, with !important */
+  #main-content .ap-signin li strong { color:var(--ejm-ink) !important; }
+  #main-content .ap-signin li.ap-miss strong:first-child { color:var(--ejm-amber) !important; }
+  /* Phones: a smaller, lower button clears the poster's subtitle, and the store badges fit side by side. */
+  @media (max-width:480px) {
+    .ap-vid-btn { width:clamp(36px,14.5%,44px); bottom:5.5%; font-size:1rem;
+      box-shadow:0 0 0 5px rgba(34,211,238,.22), 0 10px 22px rgba(0,0,0,.5); }
+    .ap-vid figcaption { padding:10px 14px; gap:12px; font-size:.84rem; }
+    .ap-hero-media .ap-badges { gap:10px; }
+    .ap-hero-media .ap-badges img { height:40px; }
+    .ap-hero-media .ap-badges a.ap-gp img { height:43px; }
+  }
 
   /* ---- story band ---- */
   .ap-story { background:linear-gradient(180deg,#17172c,#14142a); border:1.5px solid var(--ejm-line);
@@ -145,23 +191,59 @@ schema_main: app-admin
   }
 </style>
 
+{% comment %}
+  The first sign-in video leads the page (Marc, Fri 4 Dec 2026: "at the very top"), with the
+  store links straight under it. It is a how-to, so it stays out of video search, as Ben (ITV
+  Systems) asked in June: no data-vid marker, so schema.html writes no VideoObject, and the page
+  carries only the poster - the video element is made when someone presses play, so there is no
+  <video> in the page for a crawler to index and nothing downloads until then. A re-cut goes in
+  data-src; the poster is the video's title slide, as for the feature videos.
+{% endcomment %}
 <div class="ap-hero">
   <div class="ap-hero-grid">
-    <div>
-      <span class="ap-eyebrow"><i class="fas fa-mobile-screen-button"></i> eJukebox Admin</span>
-      <h1>Run the Room From <span class="ap-grad">Your Phone</span></h1>
-      <p><strong>eJukebox Admin</strong> puts your whole venue's sound in your pocket. See what is playing and what is coming up, steer the music, talk to the room, light up the screens and look after your team, without ever leaving the floor.</p>
-      <p class="ap-mut">The free staff app for eJukebox venues, on iPhone and Android.</p>
+    <div class="ap-hero-media">
+      <figure class="ap-vid" id="first-sign-in">
+        <button type="button" class="ap-vid-go" data-src="https://ejukebox01.blob.core.windows.net/websiteblobs/howto/eJukebox-Admin-App-First-Sign-In.mp4" data-poster="/assets/images/videos/admin-sign-in-video-ejukebox.webp" aria-label="Play the video: Getting into the eJukebox Admin app, your first sign-in, step by step. 4 minutes 42 seconds."><span class="ap-vid-btn" aria-hidden="true"><i class="fas fa-play"></i></span></button>
+        <figcaption><span>Your first sign-in, step by step</span><span class="ap-vid-len"><i class="fas fa-play" aria-hidden="true"></i>4:42</span></figcaption>
+      </figure>
       <div class="ap-badges">
         <a class="ap-as" href="https://apps.apple.com/au/app/ejukebox-admin/id6804389405" target="_blank" rel="noopener"><img src="/blobs/AppleAppStoreLogo.png" alt="Download eJukebox Admin on the App Store"></a>
         <a class="ap-gp" href="https://play.google.com/store/apps/details?id=au.com.ejukebox.media" target="_blank" rel="noopener"><img src="/blobs/GooglePlayStoreLogo.png" alt="Get eJukebox Admin on Google Play"></a>
       </div>
+      <ul class="ap-signin">
+        <li><i class="fas fa-right-to-bracket"></i><span>Sign in with <strong>Google, Microsoft or Apple</strong>, using the email and password you already use. Nothing new to remember.</span></li>
+        <li><i class="fas fa-user-check"></i><span>Your first sign-in sends a request to your venue's manager and to eJukebox, who approve you as an Administrator or a User.</span></li>
+        <li class="ap-miss"><i class="fas fa-hand-point-right"></i><span><strong>The step people miss:</strong> tap <strong>Ask to be added</strong> in the <strong>Almost there</strong> box at the bottom of the sign-in screen.</span></li>
+      </ul>
     </div>
-    <div>
-      {% include app-fan.html left="admin-whats-queued" center="admin-music-menu" right="admin-music-remote" size="tight" eager="1" %}
+    <div class="ap-hero-copy">
+      <span class="ap-eyebrow"><i class="fas fa-mobile-screen-button"></i> eJukebox Admin</span>
+      <h1>Run the Room From <span class="ap-grad">Your Phone</span></h1>
+      <p><strong>eJukebox Admin</strong> puts your whole venue's sound in your pocket. See what is playing and what is coming up, steer the music, talk to the room, light up the screens and look after your team, without ever leaving the floor.</p>
+      <p class="ap-mut">The free staff app for eJukebox venues, on iPhone and Android.</p>
     </div>
   </div>
 </div>
+<script>
+  (function () {
+    var go = document.querySelector('.ap-vid-go');
+    if (!go) return;
+    go.addEventListener('click', function () {
+      var v = document.createElement('video');
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.preload = 'auto';
+      v.poster = go.getAttribute('data-poster');
+      v.setAttribute('aria-label', 'Getting into the eJukebox Admin app, your first sign-in, step by step');
+      v.src = go.getAttribute('data-src');
+      go.parentNode.replaceChild(v, go);
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+      try { v.focus({ preventScroll: true }); } catch (e) {}
+    });
+  })();
+</script>
 
 <div class="ap-story">
   <div class="ap-time"><i class="fas fa-beer-mug-empty"></i> &nbsp;Friday, 8:40pm, three deep at the bar</div>
@@ -172,6 +254,8 @@ schema_main: app-admin
   <p class="ap-kicker">You never left the bar. Nobody noticed a thing, except that the night kept getting better.</p>
   <p><strong>That is what it feels like to run the room, instead of the room running you.</strong></p>
 </div>
+
+{% include app-fan.html left="admin-whats-queued" center="admin-music-menu" right="admin-music-remote" caption="The Music menu in eJukebox Admin. Real screens from Club Buffalo, our demo venue." %}
 
 <div class="ap-sec-head">
   <h2>Everything the night needs, in one app</h2>

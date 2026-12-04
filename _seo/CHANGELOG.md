@@ -5,6 +5,39 @@ be revisited without re-deriving it.
 
 ---
 
+## 2026-12-04 - Admin app: the first sign-in video leads /admin-app/
+
+Marc, Fri 4 Dec: put the new first sign-in video "at the very top" of /admin-app/, ready to
+play with a big play button, the two store links straight under it, live straight away.
+
+- **The hero is now the video.** Its poster (`assets/images/videos/admin-sign-in-video-ejukebox.webp`,
+  the video's title slide, 1280x720, 28KB) fills the hero's first column, with the store badges
+  straight under it and three short lines: sign in with Google, Microsoft or Apple, using the
+  email and password you already use; the first sign-in sends a request to the venue's manager
+  and to eJukebox, who approve it as Administrator or User; and the step people miss, Ask to be
+  added in the Almost there box. The headline sits beside it on desktop and follows it on a
+  phone, where the video is the first thing under the menu and the badges sit side by side.
+- **Play.** A big round button sits under the poster's title rather than over it (a dead-centre
+  button covered the word "app"). A click or tap anywhere on the poster starts it with sound,
+  with the browser's own controls from then on. File: `websiteblobs/howto/eJukebox-Admin-App-First-Sign-In.mp4`
+  (4:42, 24MB, moov at the front). A re-cut goes in the button's `data-src`.
+- **Kept out of video search.** It is a how-to, and Ben (ITV Systems) asked in June to keep
+  how-to videos unindexed. No `data-vid` marker, so no VideoObject; not in llms.txt or the
+  sitemap's images; and the page carries only the poster - the video element is made when
+  someone presses play, so there is no `<video>` for a crawler to index and nothing downloads
+  until then.
+- **The Music menu fan** (what's queued, the Music menu, the remote) moved from the hero to just
+  under the Friday-night story, captioned like the Voice and Screen fans.
+- **Seeking in Chrome - not fixed here.** In Chrome, Edge and Android you cannot skip ahead in
+  this or any of our videos: the storage account answers at its default service version,
+  2009-09-19, so Chrome's open-ended range request gets the whole file (200, no Accept-Ranges)
+  and Chrome treats the video as a live stream (seekable 0-0, a seek restarts it). Checked in
+  Chromium Fri 4 Dec. Safari asks for closed ranges, which the account answers with 206. The fix
+  is the account's default service version - a storage setting, Marc's call.
+- Sitemap lastmod 2026-12-04.
+
+---
+
 ## 2026-11-24 - Davistown RSL testimonial
 
 Ian Roberts, General Manager of Davistown RSL Club, emailed Marc a testimonial on Tue 24 Nov
