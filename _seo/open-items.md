@@ -21,7 +21,9 @@ have no Watch button, Behind the Scenes has no video section, the Solo block on
 retail, salons, hotels, pubs, RSL) have no video section. /pricing and /wholesale still play
 them. Re-record each without the figure (decks in `Marketing/eJukebox/2026/v4`), upload under
 the same name, grab the new title-slide poster (README), and delete the flag line - every page
-picks it back up.
+picks it back up. Marc, Sat 5 Dec 2026, asked for the plans page to match /pricing and
+/wholesale without prices. It does, feature for feature, except these three, and he chose to
+keep them off until they are re-recorded rather than have the page say the figures.
 
 **Prices off every public page - done Fri 13 Nov 2026** (Marc: "remove the pricing from
 everywhere"). The home page, channels and six venue FAQs, the business music page and llms.txt

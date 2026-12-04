@@ -28,12 +28,14 @@ play with a big play button, the two store links straight under it, live straigh
   until then.
 - **The Music menu fan** (what's queued, the Music menu, the remote) moved from the hero to just
   under the Friday-night story, captioned like the Voice and Screen fans.
-- **Seeking in Chrome - not fixed here.** In Chrome, Edge and Android you cannot skip ahead in
-  this or any of our videos: the storage account answers at its default service version,
-  2009-09-19, so Chrome's open-ended range request gets the whole file (200, no Accept-Ranges)
-  and Chrome treats the video as a live stream (seekable 0-0, a seek restarts it). Checked in
-  Chromium Fri 4 Dec. Safari asks for closed ranges, which the account answers with 206. The fix
-  is the account's default service version - a storage setting, Marc's call.
+- **Seeking in Chrome - fixed Sat 5 Dec, outside the site.** In Chrome, Edge and Android you
+  could not skip ahead in this or any of our videos. The storage account answered at its default
+  service version, 2009-09-19, so Chrome's open-ended range request got the whole file (200, no
+  Accept-Ranges), and Chrome treated the video as a live stream (seekable 0-0, so a seek
+  restarted it). Checked in Chromium Fri 4 Dec. Marc said yes, and the New Player Setup chat
+  set `ejukebox01`'s default service version to 2021-08-06. Open-ended ranges now get 206 with
+  Accept-Ranges, and seeking works. A browser that played a video in the day before may keep
+  the old answer in its cache until it expires or a hard refresh.
 - Sitemap lastmod 2026-12-04.
 
 ---
