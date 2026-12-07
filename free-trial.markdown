@@ -295,6 +295,12 @@ document.getElementById('trialSignupForm').addEventListener('submit', async func
         el.href = streamUrl;
       });
       document.querySelector('.expiry-date').textContent = result.expiryDateFormatted || new Date(result.expiryDate).toLocaleDateString('en-AU');
+
+      if (window.ejxTrack) {
+        ejxTrack(result.existingTrial ? 'trial_existing' : 'trial_signup', {
+          form_name: 'free_trial', form_location: 'free_trial_page', channel: result.channel || formData['Channel']
+        });
+      }
       
     } else {
       // Error from server
@@ -303,6 +309,7 @@ document.getElementById('trialSignupForm').addEventListener('submit', async func
     
   } catch (error) {
     console.error('Form submission error:', error);
+    if (window.ejxTrack) { ejxTrack('form_error', { form_name: 'free_trial', form_location: 'free_trial_page' }); }
     form.style.display = 'none';
     errorDiv.style.display = 'block';
     document.querySelector('.error-message').textContent = error.message || 'An unexpected error occurred. Please try again.';

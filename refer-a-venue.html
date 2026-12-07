@@ -411,6 +411,12 @@ faqs:
   }
 
   function show(panel, data) {
+    // Analytics: only whether they have spoken to the venue, never names or numbers
+    if (window.ejxTrack) {
+      var spokeTo = /^Yes/.test(data.spokenToVenue) ? 'yes' : 'not_yet';
+      ejxTrack(panel === fbPanel ? 'form_fallback' : 'venue_referral',
+        { form_name: 'referral', form_location: 'refer_page', spoken_to_venue: spokeTo });
+    }
     form.hidden = true;
     panel.hidden = false;
     if (panel === fbPanel) {

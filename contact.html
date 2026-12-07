@@ -488,6 +488,18 @@ schema_page_type: ContactPage
   }
 
   function show(panel, data) {
+    // Analytics: only the ticked choices, never what was typed (see _includes/analytics.html)
+    if (window.ejxTrack) {
+      if (panel === okPanel) {
+        ejxTrack('generate_lead', {
+          form_name: 'contact', form_location: 'contact_page',
+          venue_type: data.venueType.join(', '), plan: data.plan, zones: data.zones,
+          features: data.features.join(', '), callback_requested: data.callback ? 'yes' : 'no'
+        });
+      } else {
+        ejxTrack('form_fallback', { form_name: 'contact', form_location: 'contact_page' });
+      }
+    }
     form.hidden = true;
     form.style.display = 'none';
     panel.hidden = false;

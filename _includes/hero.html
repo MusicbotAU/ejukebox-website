@@ -232,8 +232,10 @@
         ok.querySelector('.stream').setAttribute('href',url);
         ok.querySelector('.msg').textContent = r.existingTrial ? ('You already have an active '+(r.channel||'')+' trial. Details sent by SMS.') : ('Your '+(r.channel||'')+' stream is ready. Details sent by SMS.');
         ok.hidden=false;
+        if(window.ejxTrack){ ejxTrack(r.existingTrial ? 'trial_existing' : 'trial_signup', { form_name:'free_trial', form_location:'hero', channel:(r.channel||payload['Channel']) }); }
       } else { throw new Error((r&&r.message)||'Could not start trial'); }
     }catch(ex){
+      if(window.ejxTrack){ ejxTrack('form_error', { form_name:'free_trial', form_location:'hero' }); }
       err.textContent='Sorry, we could not start your trial just now. Please try the full form on the Free Trial page.';
       err.hidden=false;
     }finally{

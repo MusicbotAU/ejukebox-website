@@ -7,7 +7,7 @@ last_reviewed: 2026-10-13
 
 # Privacy Policy
 
-**Last updated: 13 October 2026**
+**Last updated: 7 December 2026**
 
 eJukebox is run by Musicbot Pty Ltd (ABN 44 163 918 054) of Ryde, NSW ("we", "us"). This policy explains how we collect, use, store and disclose personal information, and how you can access it or make a complaint. We follow the Australian Privacy Principles (APPs) in the *Privacy Act 1988* (Cth). You can read the APPs on the website of the Office of the Australian Information Commissioner at [www.oaic.gov.au](https://www.oaic.gov.au).
 
@@ -19,7 +19,7 @@ We only collect the personal information we need to provide and improve eJukebox
 - **When you start a free streaming trial** we collect your name, email address and Australian mobile number, and send your private stream link to that number by SMS.
 - **When you are an eJukebox customer** we collect the details we need to set up, support and bill your service, such as contact names, the venue's address and account details.
 - **When you use eJukebox in a venue** - requesting a song, recording a voice dedication or sending a photo to a venue's screen - we process what you send so the feature works. Dedications are transcribed and checked for bad language before they play, and photos are screened before they appear.
-- **When you visit this website** our pages load fonts and tools from third-party services, and we use the LinkedIn Insight Tag to understand how the site is used and to measure our advertising. These services may receive technical information such as your IP address and browser details, and LinkedIn may set cookies. You can block cookies in your browser settings.
+- **When you visit our websites** our pages load fonts and tools from third-party services. We use Google Analytics to see which pages are read, how visitors find us and which forms are completed, and the LinkedIn Insight Tag to measure our advertising. These services may receive technical information such as your IP address and browser details, and Google and LinkedIn set cookies to do this. We never send Google your name, email address or phone number. You can block cookies in your browser settings, or opt out of Google Analytics with [Google's browser add-on](https://tools.google.com/dlpage/gaoptout).
 
 Our apps - eJukebox Request, eJukebox Admin and eJukebox Music - have their own privacy policy at [auth.ejukebox.net/privacy.html](https://auth.ejukebox.net/privacy.html).
 
