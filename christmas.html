@@ -60,7 +60,7 @@ sitemap: false
   .lights .b.r{fill:var(--red)}.lights .b.a{fill:var(--amber)}.lights .b.g{fill:var(--green)}.lights .b.p{fill:var(--pink)}
 
   /* ---- sign ---- */
-  .top{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;margin:0;padding-top:33px}
+  .top{position:relative;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;margin:0;padding-top:33px}
   .logo{position:relative;width:var(--logo)}
   .logo img{display:block;width:100%;height:auto}
   .hat{position:absolute;left:-5.5%;top:15.5%;width:25%;transform:rotate(-13deg);filter:drop-shadow(0 2px 3px rgba(4,5,25,.45))}
@@ -84,6 +84,51 @@ sitemap: false
   .key svg{width:2.7em;height:2.7em;flex:none}
   .play:hover .key,.play:focus-visible .key{transform:scale(1.05);box-shadow:0 0 0 7px rgba(255,255,255,.36),0 12px 34px rgba(6,4,28,.6)}
   .play:focus-visible{outline:3px solid var(--amber);outline-offset:-6px}
+
+  /* ---- phones and tablets: our own controls. An iPhone's full screen leaves a wide picture the same size, so this turns it sideways ---- */
+  .stage,.touch{position:absolute;inset:0}.touch[hidden]{display:none}
+  .tap{position:absolute;inset:0;width:100%;margin:0;border:0;padding:0;background:none;color:#fff;display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .tap svg{width:58px;height:58px;opacity:0;filter:drop-shadow(0 4px 14px rgba(6,4,28,.6))}
+  .paused .tap{background:rgba(8,6,32,.34)}.paused .tap svg{opacity:1}
+  .busy .tap::before{content:"";position:absolute;width:42px;height:42px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:turn .9s linear infinite}
+  @keyframes turn{to{transform:rotate(360deg)}}
+  .pills{position:absolute;top:7px;right:7px;display:flex;gap:7px}
+  .pill{position:relative;display:flex;align-items:center;gap:6px;height:34px;margin:0;padding:0 12px;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:rgba(10,8,36,.66);color:#fff;
+    font:800 13px/1 Nunito,sans-serif;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .pill::after{content:"";position:absolute;inset:-7px -3px}
+  .pill svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .pill[aria-pressed=false]{color:#b9b4da;text-decoration:line-through}
+  .pill .x,.full .pill .o{display:none}.full .pill .x{display:block}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:24px;touch-action:none;-webkit-tap-highlight-color:transparent}
+  .bar::before,.bar i{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.34)}
+  .bar i{background:var(--red);transform:scaleX(var(--p,0));transform-origin:0 50%}
+  .tap:focus-visible,.pill:focus-visible,.bar:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+  .cap{position:absolute;left:4%;right:4%;bottom:10px;margin:0;text-align:center;font:600 14px/1.42 Nunito,sans-serif;pointer-events:none}
+  .cap span{padding:.1em .45em;background:rgba(8,6,32,.8);white-space:pre-line;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .cap span:empty{display:none}
+
+  .full,.full body,.full .page{background:#000}
+  .full body{overflow:hidden}
+  .full .page>:not(figure),.full figcaption,.full .oops{visibility:hidden}
+  .full figure{z-index:9}
+  .full .glass{background:none;box-shadow:none}
+  .full .window{position:fixed;inset:0;z-index:9;aspect-ratio:auto;border-radius:0}
+  .full video{object-fit:contain}
+  .full .pills{top:14px;right:max(16px,env(safe-area-inset-right));gap:10px}
+  .full .pill{height:44px;padding:0 18px;font-size:16px}
+  .full .tap svg{width:84px;height:84px}
+  .full .bar{left:max(18px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));height:34px}
+  .full .bar::before,.full .bar i{height:5px;border-radius:3px}
+  .full .cap{bottom:calc(20px + max(6px,env(safe-area-inset-bottom)));font-size:clamp(17px,2.9vmax,26px)}
+  /* Held upright, the picture itself turns sideways. Turn the phone (or not, if its rotation is locked) and it fills the screen either way. */
+  @media (orientation:portrait) and (max-width:600px){
+    .full .stage{inset:auto;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}
+    .full .pills{right:max(16px,env(safe-area-inset-bottom))}
+    .full .bar{left:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-bottom));bottom:6px}
+    .full .cap{bottom:26px}
+  }
+  @media (orientation:portrait) and (min-width:601px){.full .cap{bottom:calc((100vh - 56.25vw) / 2 + 16px)}}
+  @media (max-width:385px){.page .pill{height:28px;padding:0 10px;font-size:12px}.page .pills{top:6px;right:6px;gap:6px}.full .page .pill{height:44px;padding:0 18px;font-size:16px}.full .page .pills{top:14px;right:max(16px,env(safe-area-inset-bottom));gap:10px}}
 
   /* ---- jukebox title strip ---- */
   figcaption{position:relative;width:min(310px,84%);margin:20px auto 0;padding:7px 12px 4px;text-align:center;background:var(--card);color:#2a1420;border-radius:3px;
@@ -203,14 +248,23 @@ sitemap: false
   </header>
 
   <figure data-vid="christmas-2026">
-    <div class="glass"><div class="window">
+    <div class="glass"><div class="window" id="window"><div class="stage">
       <video id="msg" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/images/christmas/merry-christmas-from-ejukebox-marc.webp" aria-label="A Christmas message from Marc at eJukebox">
         <source src="https://ejukebox01.blob.core.windows.net/websiteblobs/christmas/ejukebox-merry-christmas-2026-v2-720p.mp4" type="video/mp4" media="(max-width: 899px), (max-height: 480px)">
         <source src="https://ejukebox01.blob.core.windows.net/websiteblobs/christmas/ejukebox-merry-christmas-2026-v2-1080p.mp4" type="video/mp4">
         <track kind="captions" srclang="en-AU" label="English" src="/assets/images/christmas/merry-christmas-2026-captions.vtt" default>
       </video>
       <button class="play" id="play" type="button" hidden><span class="key"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e0223f"/><path d="M15.5 11.5v17L30 20z" fill="#fff"/></svg><span id="label">Play the message</span></span></button>
-    </div></div>
+      <div class="touch" id="touch" hidden>
+        <button class="tap" id="tap" type="button" aria-label="Pause"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e0223f"/><path d="M15.5 11.5v17L30 20z" fill="#fff"/></svg></button>
+        <p class="cap" aria-hidden="true"><span id="cap"></span></p>
+        <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Skip through the message" aria-valuemin="0" aria-valuemax="114" aria-valuenow="0"><i></i></div>
+        <div class="pills">
+          <button class="pill" id="cc" type="button" aria-pressed="true" aria-label="Captions">CC</button>
+          <button class="pill" id="fs" type="button"><svg class="o" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/></svg><svg class="x" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg><span id="fslabel">Full screen</span></button>
+        </div>
+      </div>
+    </div></div></div>
     <figcaption><i aria-hidden="true">D25</i>Merry Christmas<b>MARC AT eJUKEBOX</b>Thank you for 2026</figcaption>
     <p class="oops" id="oops" hidden>The video isn't loading. <a href="https://ejukebox01.blob.core.windows.net/websiteblobs/christmas/ejukebox-merry-christmas-2026-v2-720p.mp4" style="color:#fff">Open it on its own</a></p>
   </figure>
@@ -234,27 +288,71 @@ sitemap: false
 </main>
 
 <script>
-  // Our own play button over the cover picture; the phone's normal video controls take over once it is playing.
+  // A cover button starts the message. Computers then get the browser's own controls; phones and tablets get ours (see the styles for why).
   (function () {
-    var v = document.getElementById('msg'), b = document.getElementById('play'), page = document.getElementById('page');
-    function cover(text) { v.removeAttribute('controls'); document.getElementById('label').textContent = text; b.hidden = false; }
-    cover('Play the message');
+    var $ = function (id) { return document.getElementById(id); }, root = document.documentElement;
+    var v = $('msg'), b = $('play'), page = $('page'), win = $('window'), bar = $('bar'), cc = $('cc');
+    var touch = matchMedia('(pointer: coarse)').matches, phone = touch && Math.min(screen.width, screen.height) < 600;
+    var sideways = matchMedia('(orientation: landscape)'), android = /Android/.test(navigator.userAgent);
+
+    function controls(on) { if (touch) $('touch').hidden = !on; else v.toggleAttribute('controls', on); }
+    function cover(text) { controls(false); $('label').textContent = text; b.hidden = false; }
+    function start() { var p = v.play(); if (p && p.catch) p.catch(function () { win.classList.remove('busy'); }); }
+    v.removeAttribute('controls'); cover('Play the message');
     b.addEventListener('click', function () {
-      b.hidden = true; v.setAttribute('controls', '');
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-      v.focus({ preventScroll: true });
+      b.hidden = true; controls(true); win.classList.remove('paused'); win.classList.add('busy'); start();
+      if (!touch) v.focus({ preventScroll: true }); else if (phone && sideways.matches) full(true);
     });
-    v.addEventListener('playing', function () { b.hidden = true; v.setAttribute('controls', ''); page.classList.add('playing'); document.getElementById('oops').hidden = true; });
-    v.addEventListener('pause', function () { page.classList.remove('playing'); });
+
+    // Full screen fills the page by itself, so it works the same on every phone. Android can hide its own bars as well.
+    function full(on, tapped) {
+      root.classList.toggle('full', on); $('fslabel').textContent = on ? 'Close' : 'Full screen';
+      if (on && tapped && android && win.requestFullscreen) win.requestFullscreen({ navigationUI: 'hide' }).then(function () { return screen.orientation.lock('landscape'); }).catch(function () {});
+      if (!on && touch && document.fullscreenElement) document.exitFullscreen();
+    }
+    $('fs').addEventListener('click', function () { full(!root.classList.contains('full'), true); });
+    document.addEventListener('fullscreenchange', function () { if (touch && !document.fullscreenElement) full(false); });
+    if (phone && sideways.addEventListener) sideways.addEventListener('change', function () { if (!sideways.matches) full(false); else if (!v.paused) full(true); });
+
+    $('tap').addEventListener('click', function () { if (v.paused) start(); else v.pause(); });
+    v.addEventListener('waiting', function () { win.classList.add('busy'); });
+    v.addEventListener('canplay', function () { if (v.paused) win.classList.remove('busy'); });
+    v.addEventListener('playing', function () {
+      b.hidden = true; controls(true); win.classList.remove('busy', 'paused'); $('tap').setAttribute('aria-label', 'Pause');
+      page.classList.add('playing'); $('oops').hidden = true;
+    });
+    v.addEventListener('pause', function () { page.classList.remove('playing'); win.classList.add('paused'); $('tap').setAttribute('aria-label', 'Play'); });
     v.addEventListener('ended', function () {
       page.classList.remove('playing');
-      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      if (touch) full(false);
+      else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
       else if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen();
       v.load(); cover('Watch it again');
     });
+
+    if (touch) {
+      // Captions, drawn by us so they turn with the picture.
+      var words = true, tt = v.textTracks[0], quiet = function () { if (tt.mode !== 'hidden') tt.mode = 'hidden'; };
+      var show = function () { var c = words && tt.activeCues && tt.activeCues[0]; c = c ? c.text : ''; if ($('cap').textContent !== c) $('cap').textContent = c; };
+      v.querySelector('track').removeAttribute('default'); quiet();
+      v.addEventListener('loadedmetadata', quiet); v.addEventListener('playing', quiet); tt.addEventListener('cuechange', show);
+      cc.addEventListener('click', function () { words = !words; cc.setAttribute('aria-pressed', words); show(); });
+
+      // Tap or drag the red line to skip. When the picture is sideways the line runs down the screen.
+      var drag = false, at = 0, draw = function (s) { bar.style.setProperty('--p', v.duration ? s / v.duration : 0); bar.setAttribute('aria-valuenow', Math.round(s)); };
+      var go = function (s) { at = Math.max(0, Math.min(s, v.duration - .3)); draw(at); };
+      var find = function (e) { var r = bar.getBoundingClientRect(); go((r.height > r.width ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width) * v.duration); };
+      v.addEventListener('timeupdate', function () { if (!drag) draw(v.currentTime); show(); }); v.addEventListener('seeked', show);
+      bar.addEventListener('pointerdown', function (e) { if (v.duration) { drag = true; bar.setPointerCapture(e.pointerId); find(e); } });
+      bar.addEventListener('pointermove', function (e) { if (drag) find(e); });
+      bar.addEventListener('pointerup', function () { if (drag) { drag = false; v.currentTime = at; } });
+      bar.addEventListener('pointercancel', function () { drag = false; });
+      bar.addEventListener('keydown', function (e) { var d = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (d && v.duration) { go(v.currentTime + d); v.currentTime = at; e.preventDefault(); } });
+    }
+
     // A computer skips the phone-sized file, and the browser reports that as an error too. Only speak up when nothing can play.
     v.addEventListener('error', function () {
-      setTimeout(function () { if (v.error || v.networkState === 3) document.getElementById('oops').hidden = false; }, 50);
+      setTimeout(function () { if (v.error || v.networkState === 3) { if (touch) full(false); win.classList.remove('busy'); $('oops').hidden = false; } }, 50);
     }, true);
   })();
 </script>
