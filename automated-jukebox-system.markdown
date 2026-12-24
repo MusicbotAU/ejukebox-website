@@ -70,7 +70,7 @@ schema_about: [jukebox, disc-jockey, dayparting, gapless-playback]
     <div class="ft-hero-copy">
       <span class="ft-eyebrow"><i class="fas fa-robot"></i> Digital jukebox</span>
       <h1>The Digital Jukebox That <span class="ft-grad">Runs Itself</span></h1>
-      <p class="ft-lead">eJukebox is a digital jukebox for pubs, clubs and bars. It plays curated channels all day on its own, changes the mood with the time of day, and flows from song to song like a radio station. Customers request the next song from their phones, and your staff steer it from theirs. No DJ, no jukebox cabinet, no playlist to babysit.</p>
+      <p class="ft-lead">eJukebox is a digital jukebox for pubs, clubs and bars. It plays curated channels all day on its own, changes the mood with the time of day, and flows from song to song like a radio station. Customers request the next song from their phones, and your staff steer it from theirs. No DJ, no jukebox cabinet, no playlist to babysit. See also <a href="/music-for-pubs-bars/">background music for pubs and bars</a>.</p>
       <div class="ft-ctas">
         <a class="ft-btn" href="/contact/"><i class="fas fa-comments"></i> Tell us about your venue</a>
         <a class="ft-btn-ghost" href="/products.html">See the plans</a>

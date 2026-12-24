@@ -26,7 +26,7 @@ spotlight_body: >-
   Every March, St Patrick's Day turns Irish bars into the busiest venues in the country. eJukebox turns the Irish up for the occasion - more anthems, drinking songs and crowd favourites woven through the night - so you can pack the room without building a playlist from scratch, then settle back to your usual mix afterwards.
 faqs:
   - q: What Irish music do you include?
-    a: A curated blend of traditional Irish and Celtic music, classic ballads and drinking songs, plus current Irish artists, sprinkled through your channels so it feels authentic all day rather than a one-off novelty hour.
+    a: A curated blend of traditional Irish and Celtic music, classic ballads and drinking songs, plus current Irish artists, sprinkled through our <a href="/music-for-pubs-bars/">background music for pubs</a> so it feels authentic all day rather than a one-off novelty hour.
   - q: Can you turn it up for St Patrick's Day?
     a: Yes. For the occasion we weave more of the anthems and singalongs that fill a room through your music, then go back to your usual mix afterwards.
   - q: Do I need a licence to play Irish music in my pub?

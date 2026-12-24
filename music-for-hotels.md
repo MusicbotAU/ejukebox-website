@@ -23,7 +23,7 @@ faqs:
   - q: >-
       Can different areas of the hotel play different music?
     a: >-
-      Yes. Core includes two zones - say the lobby and the bar - and the same player drives up to four, so the restaurant and the pool can have their own channels too, each on its own schedule.
+      Yes. Core includes two zones - say the lobby and the bar - and the same player drives up to four, so the restaurant and the pool can have their own channels too, each on its own schedule. Running the front bar as a pub? See our <a href="/music-for-pubs-bars/">background music for pubs and bars</a>.
   - q: >-
       Can we use it for functions and weddings?
     a: >-

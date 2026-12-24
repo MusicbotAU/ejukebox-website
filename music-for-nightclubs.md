@@ -24,6 +24,9 @@ spotlight_body: >-
   Registered clubs have their own page - a different channel for the bistro, the bar, the gaming
   room and the function room, the members' draw over the music, and how OneMusic licenses clubs
   differently. [See music for RSL and community clubs &rarr;](/music-for-rsl-clubs/)
+
+
+  More of a pub or a bar? See [background music for pubs and bars &rarr;](/music-for-pubs-bars/)
 faqs:
   - q: >-
       Can the crowd request songs?

@@ -5,6 +5,27 @@ be revisited without re-deriving it.
 
 ---
 
+## 2026-12-24 - Pubs page: the one page for "background music for pubs"
+
+This is the page a pub looking for "background music for pubs" should land on. It never said
+"background music" in its title or heading, and no other page linked to it from its text, so search
+engines had little reason to pick it over the nightclubs or why-us pages. The figures are in the
+monthly report, not here - this repo is public.
+
+- **music-for-pubs-bars** now leads with the phrase in the title, description, H1, intro and hero
+  alt text. Two new questions - what background music suits a pub, and can I play Spotify in my
+  pub - and the licence answer links to OneMusic's own fee page. Requests are written as the
+  venue's choice.
+- **Links to it from body text** on nightclubs, irish-pub-music, why-us2, music-for-hotels,
+  automated-jukebox-system and the home page, all saying "background music for pubs".
+- **/big-screen.html forwards to /in-venue-screens/.** The old page was merged into it on 25 Aug
+  and its address had been a 404 since.
+- **llms.txt:** the pubs line says the same as the page.
+- **ejukebox.music** kept its title - it is set up to answer hospitality searches in its own right -
+  and gained a link to this page.
+
+---
+
 ## 2026-12-04 - Admin app: the first sign-in video leads /admin-app/
 
 Marc, Fri 4 Dec: put the new first sign-in video "at the very top" of /admin-app/, ready to

@@ -203,7 +203,7 @@ service_type: Commercial background music and digital jukebox service
     <img src="/assets/images/home/good-music-in-your-pub-can-increase-sales-ejukebox-640.webp" srcset="/assets/images/home/good-music-in-your-pub-can-increase-sales-ejukebox-640.webp 640w, /assets/images/home/good-music-in-your-pub-can-increase-sales-ejukebox-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 590px" width="1100" height="619" loading="lazy" decoding="async" alt="Good music in your pub can increase sales - friends raising beers in a busy pub to eJukebox, the jukebox for Australian pubs">
     <div class="hs-card-copy">
       <h3>Good music in your pub can increase sales</h3>
-      <p>Pubs with music make <b>21% more sales</b> on weekdays than pubs without.</p>
+      <p>Pubs with music make <b>21% more sales</b> on weekdays than pubs without. <a href="/music-for-pubs-bars/">See background music for pubs</a>.</p>
     </div>
   </article>
 </div>
