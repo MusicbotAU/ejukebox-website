@@ -82,7 +82,7 @@ description: Customer song requests from any phone, AI song search, two zones, v
     </div>
     <div class="intro-highlight">
       <i class="fas fa-crown"></i>
-      <p><strong>Complete.</strong> Everything in Core plus every software add-on: the voice suite, Spotify integration, voice dedications, every screen feature and functions mode.</p>
+      <p><strong>Complete.</strong> Everything in Core plus every software add-on: the voice suite, voice dedications, every screen feature and functions mode.</p>
     </div>
     <p>Both are priced per venue, per month. Zones three and four can be added with no extra hardware, and the on-site player is a one-off cost, quoted for your venue.</p>
     <p style="margin-top:22px;"><a href="/products.html" class="cta-button"><i class="fas fa-list-check"></i> Build your package and ask for a price</a></p>

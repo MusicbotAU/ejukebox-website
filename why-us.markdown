@@ -151,7 +151,7 @@ schema_page_type: AboutPage
 
 <div class="spotify-warning-section">
   <div class="section-header warning">
-    <i class="fab fa-spotify"></i>
+    <i class="fas fa-scale-balanced"></i>
     <h2>Why Not Spotify?</h2>
   </div>
   <div class="spotify-content">

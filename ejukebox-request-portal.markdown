@@ -123,6 +123,7 @@ schema_about: [jukebox, qr-code]
   .sr-add { display:inline-flex; align-self:flex-start; align-items:center; gap:6px; margin-top:auto; padding:4px 10px; border-radius:999px;
     font-size:.68rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ejm-amber);
     background:rgba(245,166,35,.11); border:1px solid rgba(245,166,35,.32); }
+  .sr-add.inc { color:var(--ejm-green); background:rgba(52,211,153,.11); border-color:rgba(52,211,153,.35); }
   .sr-inc { color:var(--ejm-green); background:rgba(52,211,153,.11); border-color:rgba(52,211,153,.32); }
   .sr-more { margin-top:10px; font-weight:600; font-size:.92rem; }
   .sr-vid { margin:24px 0 0; }
@@ -238,14 +239,13 @@ schema_about: [jukebox, qr-code]
 <div class="sr-grid">
   <div class="sr-card"><span class="sr-ico"><i class="fas fa-microphone-lines"></i></span><h3>Voice dedications</h3><p>Customers record a short shout-out that plays right before their song and blends into the intro, like a radio DJ - checked before it airs.</p><span class="sr-add">Add-on</span><a class="sr-more" href="/voice-announcements/">More on voice features &rarr;</a></div>
   <div class="sr-card"><span class="sr-ico b"><i class="fas fa-image"></i></span><h3>Photos on the big screen</h3><p>Customers send a photo from their phone to your venue's screens, screened automatically first.</p><span class="sr-add">Add-on</span><a class="sr-more" href="/in-venue-screens/">More on in-venue screens &rarr;</a></div>
-  <div class="sr-card"><span class="sr-ico c"><i class="fab fa-spotify"></i></span><h3>Spotify playlists</h3><p>Guests sign in with Spotify and request from their own playlists, matched to your library.</p><span class="sr-add">Add-on</span><a class="sr-more" href="/spotify-integration/">More on Spotify integration &rarr;</a></div>
+  <div class="sr-card"><span class="sr-ico c"><i class="fas fa-record-vinyl"></i></span><h3>Bring Your Playlists</h3><p>Guests connect their own Spotify account in the Request app and request from the playlists they made, matched to your library.</p><span class="sr-add inc">Included</span><a class="sr-more" href="/bring-your-playlists/">More on Bring Your Playlists &rarr;</a></div>
   <div class="sr-card"><span class="sr-ico"><i class="fas fa-display"></i></span><h3>A request screen on the wall</h3><p>A touchscreen booth where customers walk up, browse and pick a song - no phone needed.</p><span class="sr-add">Add-on</span><a class="sr-more" href="/in-venue-screens/">More on in-venue screens &rarr;</a></div>
 </div>
 
 <div class="ft-videos sr-vid">
   {% include feature-video.html id="dedications" %}
   {% include feature-video.html id="guest-photos" %}
-  {% include feature-video.html id="spotify" %}
   {% include feature-video.html id="request-screen" %}
 </div>
 

@@ -5,6 +5,33 @@ be revisited without re-deriving it.
 
 ---
 
+## 2026-12-27 - Bring Your Playlists: the playlist feature is free, under our own name
+
+The feature that lets guests and staff pick songs from their own Spotify playlists is now part of
+song requests at no extra cost, not a paid add-on, and goes by our own name. Spotify's Developer
+Policy rules out selling access to a feature built on its platform, putting its trade marks in the
+name of a product or page, implying any tie-in, and using its logo as decoration. The site did all four.
+
+- **/spotify-integration/ is now /bring-your-playlists/**, called Bring Your Playlists, with an
+  ordinary icon. The old address forwards to it (noindex, out of the sitemap). The page says what the
+  apps do today: guests in the eJukebox Request app and staff in the eJukebox Admin app, each signing
+  in to their own Spotify account; only the venue's songs are listed; nothing plays from Spotify;
+  signing out deletes the sign-in. It doesn't promise that every Spotify account works. The old
+  feature video is off the pages, because it names and sells the add-on.
+- **pricing.yml:** the `spotify` add-on is gone and Bring Your Playlists is an included item for Core
+  and Complete, so /pricing, /wholesale, /products.html and pricing.json (the Admin app's price
+  sheet) carry no Spotify item. Complete's points no longer name Spotify.
+- **Menus, cards and the contact form** use the new name and icon: features.yml, song requests,
+  Playing Across the Country, song previews, full package, contact and the pre-tick map in
+  pricing-menu-assets. The Request app's list in apps.yml too.
+- **llms.txt** says the same: no Spotify add-on or Complete item, and the feature line, its FAQ and
+  the search terms rewritten.
+- **why-us** keeps its licensing comparison but loses the Spotify logo from its heading.
+- Lines that explain why a personal Spotify account can't play in a business stay. That is Spotify's
+  own terms, said in running text, not their name on our product.
+
+---
+
 ## 2026-12-24 - Pubs page: the one page for "background music for pubs"
 
 This is the page a pub looking for "background music for pubs" should land on. It never said

@@ -94,7 +94,7 @@ tiers:
     points:
       - Everything in Core
       - Every software add-on included
-      - Voice Suite, dedications, Spotify, every screen feature, functions
+      - Voice Suite, dedications, every screen feature, functions
       - Extra zones and hardware still priced separately
     allows_addons: true
     includes_all_addons: true
@@ -191,6 +191,11 @@ included:
     video: eJukebox-Feature-Playing-Across-The-Country%20v3.mp4
     video_secs: 67
     video_date: "2026-11-03T20:57:50+11:00"
+  - id: bring-your-playlists
+    name: Bring Your Playlists
+    category: Requests
+    tiers: [core, complete]
+    desc: Guests connect their own Spotify account in the eJukebox Request app and request from the playlists they made; staff can do the same in the Admin app. Only the songs in your library are listed, and nothing plays from Spotify.
   - id: next-songs
     name: Next Songs Reordering
     category: Control
@@ -229,16 +234,6 @@ included:
 # `page` is the feature page that explains the add-on; the /products.html schema
 # links each add-on's Offer to it.
 addons:
-  - id: spotify
-    name: Spotify Integration
-    page: /spotify-integration/
-    category: Music
-    retail: 29
-    whl: 21
-    desc: Guests sign in with Spotify and pick one of their own playlists; every track is fuzzy-matched to your library so they can request it in a tap. Staff can load a whole curated playlist into the queue in one move.
-    video: eJukebox-Feature-Spotify-Integration.mp4
-    video_secs: 76
-    video_date: "2026-07-15T21:55:45+10:00"
   - id: tts
     name: Type a Message
     page: /voice-announcements/

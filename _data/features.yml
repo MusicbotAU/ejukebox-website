@@ -21,7 +21,6 @@
 - slug: live-microphone
   label: Live Microphone
   icon: fa-microphone-lines
-- slug: spotify-integration
-  label: Spotify Integration
-  icon: fa-spotify
-  brand: true
+- slug: bring-your-playlists
+  label: Bring Your Playlists
+  icon: fa-record-vinyl

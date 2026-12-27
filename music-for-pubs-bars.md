@@ -32,7 +32,7 @@ faqs:
   - q: >-
       Can I play Spotify in my pub?
     a: >-
-      Not from a personal account. Spotify, Apple Music and similar services license those accounts for personal listening, and their own terms rule out playing them in a business. eJukebox is a commercial background music supplier, so its music is licensed to play in a venue - you still hold your own OneMusic licence. If patrons love their own playlists, the <a href="/spotify-integration/">Spotify add-on</a> matches a playlist against our library so they can request songs from it.
+      Not from a personal account. Spotify, Apple Music and similar services license those accounts for personal listening, and their own terms rule out playing them in a business. eJukebox is a commercial background music supplier, so its music is licensed to play in a venue - you still hold your own OneMusic licence. If patrons love their own playlists, <a href="/bring-your-playlists/">Bring Your Playlists</a> matches a playlist against our library so they can request songs from it, at no extra cost.
   - q: Can customers really request songs?
     a: Yes, if you want them to. Patrons request from their own phone, you choose what can be requested, and staff can hold or remove anything before it plays. Want background music only? Leave requests off.
   - q: >-
